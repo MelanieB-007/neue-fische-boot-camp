@@ -7,6 +7,7 @@ intital value of the state
 =======================================================================================================================
 an Array with 2 things - current state value + setter function
 
+
 3. How can I change the value of a state?
 =======================================================================================================================
 use setter function the passed in value becomes the new value.
@@ -21,4 +22,4 @@ use setter function the passed in value becomes the new value.
 
 5. What components well be reexecuted?
 =======================================================================================================================
-
+The component the state is created in + all its child components
