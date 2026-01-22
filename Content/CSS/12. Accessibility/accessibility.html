@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accessibility</title>
+     
+    <!-- Theme CSS laden -->
+    <link
+      rel="stylesheet"
+      href="/web-curriculum/assets/css/style.css?v=67261d04a37b9cc2aeb2482d3d2e133abfa7faa5"
+    />
+    <style>
+      main {
+        padding: 1em;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      li {
+        margin-left: 1.2em;
+      }
+      pre {
+        margin-bottom: 1.5em;
+      }
+      code,
+      pre {
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        overflow-wrap: anywhere;
+        display: block;
+        position: relative;
+        padding: 1em 4em 1em 1em;
+      }
+      code[class*="language-plaintext"] {
+        display: inline-block;
+        padding: 3px;
+        background-color: #eeeeee;
+        border-radius: 6px;
+      }
+      button {
+        cursor: pointer;
+        font-size: 0.8em;
+        border-radius: 6px;
+        border: 1px solid black;
+        position: absolute;
+        top: 12px;
+        right: 12px;
+      }
+      h2 {
+        margin-top: 0.8em;
+        margin-bottom: 0.8em;
+      }
+      img {
+        width: 100%;
+      }
+      td {
+        border: 1px solid #ddddde;
+        padding: 2px;
+      }
+      table {
+        margin-bottom: 1em;
+      }
+      .download {
+        display: inline-block;
+        padding: 0.5em 1em;
+        background-color: #4f46e5;
+        color: white;
+        text-decoration: none;
+        border-radius: 4px;
+        transition: background-color 0.2s;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- Hauptinhalt -->
+      <h1 id="accessibility">Accessibility</h1>
+
+<h2 id="learning-objectives">Learning Objectives</h2>
+
+<p>In this session you will learn:</p>
+
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />what accessibility is and why it is important for web developers</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />what the benefits of semantic HTML are</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />how to make code accessible</li>
+</ul>
+
+<hr />
+
+<h2 id="accessibility-1">Accessibility</h2>
+
+<p>In Web Development it is important for us to enable as many people as possible to use our Web sites,
+even people with disabilities (auditory, visual, neurological, physical, etc.). There is a strong
+business case for adapting accessible design:</p>
+
+<ul>
+  <li>We can reach a wider audience (older people, people with disabilities, people with slow internet
+connection).</li>
+  <li>Accessible design is important for SEO.</li>
+  <li>Accessible design makes websites more usable and improves overall user experience.</li>
+  <li>It is required by law in many countries to make your Web sites accessible.</li>
+</ul>
+
+<hr />
+
+<h2 id="semantic-html">Semantic HTML</h2>
+
+<p>Semantic HTML helps screen readers and other assistive technology get useful information on the
+structure of a Web site. It is also important for SEO and improves readability of our HTML.</p>
+
+<ul>
+  <li>Use elements like <code class="language-plaintext highlighter-rouge">header</code>, <code class="language-plaintext highlighter-rouge">nav</code>, <code class="language-plaintext highlighter-rouge">main</code>, <code class="language-plaintext highlighter-rouge">article</code>, <code class="language-plaintext highlighter-rouge">aside</code>, <code class="language-plaintext highlighter-rouge">footer</code> to structure every page.</li>
+  <li>Use only one <code class="language-plaintext highlighter-rouge">h1</code> heading per page.</li>
+  <li>Do not skip heading levels (use <code class="language-plaintext highlighter-rouge">h1</code> once, then for the next level of headings use <code class="language-plaintext highlighter-rouge">h2</code>, for the
+structurally next level of headings use <code class="language-plaintext highlighter-rouge">h3</code>).</li>
+</ul>
+
+<hr />
+
+<h2 id="aria">ARIA</h2>
+
+<p>ARIA is short for Accessible Rich Internet Applications. It is a set of attributes and roles that
+help make Web sites more accessible to people with disabilities.</p>
+
+<h3 id="aria-roles">ARIA Roles</h3>
+
+<p>An ARIA Role is an attribute that can be added to an HTML element. They give semantic meaning to
+elements. There are six different categories of roles. Let us briefly look at two categories:</p>
+
+<ul>
+  <li>Document structure Roles like <code class="language-plaintext highlighter-rouge">note</code> or <code class="language-plaintext highlighter-rouge">tooltip</code> describe the structure of a section of content.</li>
+  <li>Widget Roles like <code class="language-plaintext highlighter-rouge">slider</code> or <code class="language-plaintext highlighter-rouge">menu</code> describe the type of element presented on a Web site.</li>
+</ul>
+
+<blockquote>
+  <p>💡 A comprehensive list of Roles and their categories can be found in the
+<a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles">mdn ARIA Roles docs</a>.</p>
+</blockquote>
+
+<h3 id="aria-states-and-properties">ARIA States and Properties</h3>
+
+<p>ARIA states and properties refer to similar features. They provide specific information on elements,
+their state and relationship to other elements. Assistive technology like screen readers use them to
+present content to users.</p>
+
+<blockquote>
+  <p>💡 You can find a list of ARIA states and properties in the
+<a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes">mdn ARIA Attributes docs</a>.</p>
+</blockquote>
+
+<p>Two important ARIA attributes are:</p>
+
+<ul>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">aria-label</code>: Defines a label for an interactive element. Use it when the accessible name of an
+element is missing, for example when a button contains no text but only an icon:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>&lt;button aria-label="Close" onclick="..."&gt;
+  &lt;svg ...&gt;&lt;path .../&gt;&lt;/svg&gt;
+&lt;/button&gt;
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">aria-labelledby</code>: Identifies which element labels the element it is applied to. Some elements
+have a native way of referencing another element with its label (for example input elements and
+label elements which we will come to at a later point in time). If there is no native way to
+reference a labelling element use the aria-labelledby attribute:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>&lt;nav aria-labelledby="title"&gt;
+  &lt;h2 id="title"&gt;Products&lt;/h2&gt;
+  ...
+&lt;/nav&gt;
+</code></pre></div>    </div>
+  </li>
+</ul>
+
+<h3 id="accessibility-quick-wins">Accessibility Quick Wins</h3>
+
+<ul>
+  <li>Use alt attributes on your images:</li>
+</ul>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>&lt;img src="..." alt="funny looking cat with hat"&gt;
+</code></pre></div></div>
+
+<ul>
+  <li>Use high contrast colors so your content is shown clearly on all devices.</li>
+  <li>Make sure all your interactive elements have an accessible name</li>
+  <li>Use plain and simple language</li>
+</ul>
+
+<hr />
+
+<h2 id="resources">Resources</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility">MDN: Accessibility</a></li>
+  <li><a href="https://www.a11yproject.com/checklist/">The A11y Project: Checklist </a></li>
+  <li><a href="https://www.w3.org/WAI/fundamentals/accessibility-intro/">Web Accessibility Initiative: Introduction to Web Accessibility</a></li>
+  <li><a href="https://webaim.org/resources/designers/">Web Accessibility for Designers</a></li>
+</ul>
+
+    </main>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll("a[href^='http']").forEach(function (link) {
+          // Nur externe Links, nicht gleiche Domain
+          if (!link.href.includes(window.location.hostname)) {
+            link.setAttribute("target", "_blank");
+            link.setAttribute("rel", "noopener noreferrer");
+          }
+        });
+
+        document
+          .querySelectorAll("div[class*='language-bash']")
+          .forEach((div) => {
+            const code = div.querySelector("code");
+            const btn = document.createElement("button");
+            btn.textContent = "copy";
+            btn.addEventListener("click", (event) => {
+              navigator.clipboard.writeText(code.firstChild.data);
+              event.target.textContent = "copied!";
+              setTimeout(() => {
+                event.target.textContent = "copy";
+              }, 2000);
+            });
+            code.append(btn);
+          });
+      });
+    </script>
+  </body>
+</html>
+

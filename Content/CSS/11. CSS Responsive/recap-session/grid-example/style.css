@@ -1,0 +1,19 @@
+* {
+    box-sizing: border-box;
+}
+
+img {
+    width: 100%;
+}
+
+.wrapper {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    /* - grid-template-columns:
+            repeat(auto-fill, minmax(300px, 1fr))
+            → so viele Spalten wie möglich
+            → jede min. 300px breit
+            → darf flexibel bis 1fr wachsen, um die Zeile zu füllen
+       Ergebnis: ein schönes, responsives Grid. */
+}

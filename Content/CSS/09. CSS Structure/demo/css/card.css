@@ -1,0 +1,26 @@
+.card {
+    margin: 100px;
+    padding: 20px;
+    border: solid var(--border-color) 3px;
+    border-radius: 50px;
+}
+
+.card--primary {
+    border-color: lime;
+}
+.card--secondary {
+    border-color: var(--secondary-color);
+    border-style: dotted;
+    border-width: 10px;
+}
+.card__title {
+    font-weight: lighter;
+    margin-bottom: 10px;
+}
+.card__text {
+    color: var(--text-color);
+}
+
+/* .card__text--primary {
+    color: var(--text-color);
+} */

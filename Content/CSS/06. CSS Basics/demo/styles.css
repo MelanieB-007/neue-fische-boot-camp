@@ -1,0 +1,141 @@
+/* I'm the universal selector. I target EVERYTHING. */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* TYPE SELECTORS */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: papayawhip;
+}
+
+header {
+    margin: 10px;
+    text-align: center;
+}
+
+h1,
+h2 {
+    color: deepskyblue;
+}
+/* by default a link is underlined - let's prevent this behavior */
+a {
+    text-decoration: none;
+}
+
+/* CLASS SELECTORS */
+
+.main-content {
+    width: 80%;
+    margin: auto;
+    padding-top: 20px;
+}
+.main-section {
+    padding: 20px;
+    background-color: ghostwhite;
+    margin: 20px;
+    border-radius: 20px;
+}
+
+.box {
+    height: 100px;
+    font-size: 10px;
+    text-align: center;
+    border: solid 20px groove;
+    animation-name: animateGrad;
+    animation-duration: 4s;
+    /* background: radial-gradient(
+        circle,
+        rgba(252, 70, 107, 1) 100%,
+        rgba(63, 94, 251, 1) 0%
+    ); */
+}
+.box:active {
+    /* filter: invert(); */
+    /* filter: hue-rotate(900deg); */
+
+    animation-name: animateGrad;
+    animation-duration: 4s;
+    animation-iteration-count: infinite;
+}
+
+@keyframes animateGrad {
+    0% {
+        background-color: skyblue;
+    }
+    50% {
+        background-color: hotpink;
+    }
+    100% {
+        background-color: skyblue;
+    }
+}
+
+/* box is a block element and --pink is a modifier class */
+/* we will learn more about those tomorrow */
+.box--pink {
+    background: radial-gradient(
+        circle,
+        rgba(63, 94, 251, 1) 0%,
+        rgba(252, 70, 107, 1) 100%
+    );
+    color: aquamarine;
+}
+
+.box--red {
+    background-color: red;
+    color: tomato;
+}
+
+/* ATTRIBUTE SELECTORS */
+
+button[type="button"] {
+    padding: 10px;
+    border-radius: 50px;
+    border: none;
+    width: 200px;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    color: hotpink;
+}
+
+/* PSEUDO CLASSES */
+
+a:hover {
+    font-weight: bold;
+}
+button:active {
+    background-color: salmon;
+}
+input:focus {
+    outline: 10px dotted tomato;
+    border: none;
+    border-radius: 10px;
+}
+
+li::before {
+    content: "🍰";
+}
+
+.main-section:nth-of-type(5) {
+    background-color: salmon;
+}
+
+/* ID SELECTORS */
+#very-important-text {
+    color: orangered;
+}
+
+/* DESCENDENT COMBINATOR */
+.main-section .text {
+    color: skyblue;
+}

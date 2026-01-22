@@ -1,0 +1,38 @@
+header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-color);
+    border-radius: 50px;
+    border: solid var(--border-color) 3px;
+    margin: 30px;
+    height: 100px;
+}
+
+h1 {
+    font-weight: lighter;
+    font-size: 3em;
+}
+
+/* most specific */
+
+header h1.title#title {
+    color: var(--primary-color);
+}
+/* 
+#title {
+    color: seagreen;
+}
+
+.title {
+    color: lightgreen;
+}
+
+header h1 {
+    color: tomato;
+}
+
+h1 {
+    color: salmon;
+} */
+/* least specific */

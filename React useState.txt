@@ -1,0 +1,24 @@
+1. What does the hook 'useState' get as an input?
+=======================================================================================================================
+intital value of the state
+
+
+2. What is the return value of the hook 'useState'?
+=======================================================================================================================
+an Array with 2 things - current state value + setter function
+
+3. How can I change the value of a state?
+=======================================================================================================================
+use setter function the passed in value becomes the new value.
+
+
+4. Which two things happen when calling the setter function?
+=======================================================================================================================
+1. internal state value is updated
+2. the component is rerendered
+   aka the component function is called / executed
+
+
+5. What components well be reexecuted?
+=======================================================================================================================
+

@@ -1,0 +1,194 @@
+CSS Responsive#
+Als Nutzer sind Sie es bereits gewohnt, dieselbe Webseite von verschiedenen Geräten aus zu besuchen. Ein Rezept lässt sich bequem zu Hause auf einem Laptop oder Tablet lesen, während es auf dem Smartphone beim Einkaufen fehlender Zutaten kompakter wirkt. Zwar ist es machbar, mehrere Dokumente für unterschiedliche Bildschirmgrößen zu erstellen, die Wartungskosten wären jedoch viel zu hoch.
+
+Wichtige Begriffe#
+Einige Wörter werden im Laufe der Sitzung immer wieder auftauchen, lasst sie uns vorher definieren:
+
+Medienabfrage#
+Media Queries ermöglichen es, CSS-Stile abhängig vom Gerätetyp (z. B. Druck- oder Bildschirmgerät) oder anderen Merkmalen wie Bildschirmauflösung oder Browser-Viewport-Breite anzuwenden. ( Quelle )
+
+Die Syntax werden wir später im Detail betrachten.
+
+Ansichtsfenster#
+Ein Viewport stellt in der Computergrafik einen polygonalen (normalerweise rechteckigen) Bereich dar, der aktuell angezeigt wird. Im Webbrowser-Kontext bezeichnet er den Teil des Dokuments, der im Browserfenster (oder auf dem Bildschirm im Vollbildmodus) sichtbar ist. Inhalte außerhalb des Viewports sind erst sichtbar, nachdem sie in den sichtbaren Bereich gescrollt wurden. ( Quelle )
+
+Bei Mobilgeräten entspricht dies üblicherweise den physischen Abmessungen des Geräts selbst, während man bei Computern das Browserfenster nach Belieben vergrößern oder verkleinern kann und dadurch die Größe des Anzeigebereichs festgelegt wird.
+
+Haltepunkt#
+Sie können mehrere Media Queries in ein Stylesheet einfügen, um Ihr gesamtes Layout oder Teile davon optimal an die verschiedenen Bildschirmgrößen anzupassen. Die Punkte, an denen eine Media Query eingeführt und das Layout geändert wird, werden als Breakpoints bezeichnet. ( Quelle )
+
+Wir werden in der Lage sein, verschiedene Layouts für unterschiedliche Breakpoints zu definieren, die beispielsweise auf Smartphones (klein), Tablets (mittel) und Laptops/Desktop-Computer (groß) abzielen.
+
+Der style.cssAlleskönner: Responsive Design#
+Responsives Design ist eine der stillen Revolutionen des Webs: Zwar gab es bereits allgemeine Versuche, Webseiten flüssig aussehen zu lassen (d. h. Elemente anhand von Prozentwerten statt anhand fester Breiten anzuordnen), doch erst um die Wende zum Jahrzehnt der 2010er Jahre wurde der aktuelle Ansatz in diesem einflussreichen Artikel von A List Apart formalisiert .
+
+Die Idee besteht darin, den HTML-Code beizubehalten, aber je nach Bildschirmauflösung unterschiedliche CSS-Regeln anzuwenden. So lassen sich beispielsweise die Schriftgröße ändern, bestimmte Abschnitte ausblenden oder die Reihenfolge bestimmter Elemente anpassen, um eine optimale Inhaltsdarstellung zu erzielen.
+
+Ein nicht reagierendes Beispiel zuerst#
+Definieren wir ein einfaches Layout mit drei Elementen, die den gesamten verfügbaren horizontalen Platz ausnutzen:
+
+<main>
+  <article>1</article>
+  <article>2</article>
+  <article>3</article>
+</main>
+Wir erreichen dies, indem wir display: flexdem <main>Element etwas hinzufügen. Durch die Einstellung von gapwird 1remetwas Luft zwischen den Spalten geschaffen.
+
+Seite verkleinern#
+Die Seite sieht auf einem Bildschirm normaler Größe gut aus, aber was passiert, wenn wir sie auf einem schmalen Gerät aufrufen? Der Inhalt ragt horizontal über den Bildschirmrand hinaus und zwingt den Benutzer zum Scrollen, um alles zu sehen.
+
+Einführung des responsiven Designs#
+Viel besser! Auf kleineren Geräten wird der Inhalt vertikal angeordnet. Der HTML-Code bleibt gleich, es gibt jedoch einige CSS-Anpassungen.
+
+Das Viewport-Meta-Tag#
+Ganz wichtig: Damit Media Queries funktionieren, muss <meta>im <head>Abschnitt der Seite ein spezifisches Tag mit viewportdem Namen und width=device-width, initial-scale=1.dem Inhalt festgelegt werden.
+
+Medienanfragen#
+Wenn Sie das letzte Beispiel genauer betrachten, sehen Sie, dass sich die Ausrichtung flex-directiondes <main>Elements geändert hat column. Öffnen Sie es jedoch in einem neuen Tab , ist die Darstellung wieder horizontal! Versuchen Sie, das Beispiel zu verkleinern, indem Sie das Browserfenster deutlich schmaler machen, und beobachten Sie, was passiert. Sie werden feststellen, dass sich das Layout ändert, sobald Sie eine bestimmte Breite überschreiten. Dies ist dem folgenden CSS-Code zu verdanken:
+
+main {
+  display: flex;
+  flex-direction: column;
+}
+
+@media screen and (min-width: 600px) {
+  main {
+    flex-direction: row;
+  }
+}
+Wir legen die Inhaltsrichtung des <main>Elements standardmäßig auf Spalte fest, dann legen wir ein anderes Verhalten fest, wenn der Viewport groß genug ist .
+
+Die Syntax im Detail:
+
+@mediaist eine CSS-At-Regel .
+screenweist darauf hin, dass diese Regel nur dann angewendet werden soll, wenn das Dokument auf einem Bildschirm angezeigt wird (im Gegensatz zu printbeispielsweise);
+(min-width: 600px)weist an, diese Funktion nur dann anzuwenden, wenn das Dokument breiter als der übergebene Pixelwert (einschließlich) ist;
+andverlangt die Erfüllung beider Bedingungen (Bildschirmgröße und Breite);
+Das CSS innerhalb des {}Blocks wird nur dann angewendet, wenn diese Bedingungen erfüllt sind.
+Müssen wir das wirklich immer vor jede Media Queries setzen screen and? Nehmen wir an, es stört nicht, und im eher seltenen Fall, dass ein Dokument gedruckt werden muss, wird es keine Überraschungen geben.
+
+Dieser Ansatz (bei dem min-widthBedingungen in Media Queries bevorzugt werden) wird als Mobile First bezeichnet , weil er zunächst die kleineren Geräte berücksichtigt und anschließend Szenarien beschreibt, in denen größere Viewports verfügbar sind.
+
+Verwendung mehrerer Media Queries#
+In diesem Beispiel betrachten wir zunächst ein einzelnes Element. Es enthält einen Titel , ein Bild und etwas Text .
+
+Dinge vergrößern#
+Bei breiteren Bildschirmen kann es sinnvoll sein, den folgenden Text neben dem Bild anzuzeigen. Konkret bedeutet das:
+
+.carddem Element mehr Abstand geben ;
+die Richtung des .card-contentzu einstellen row;
+Die maximale Breite des Bildes wird festgelegt, damit es nicht zu viel Speicherplatz einnimmt.
+Schau dir das Beispiel an
+
+Das Maximum herausholen#
+Bei ausreichender Bildschirmbreite können wir mehrere Karten nebeneinander anzeigen. Wir haben eine zweite Karte im HTML-Code hinzugefügt und eine weitere Media Query definiert, die Viewports mit einer Breite von mindestens 1200 Pixeln anspricht.
+
+Dieses letzte Beispiel passt nicht in die Seitenansicht, daher können Sie es in einem neuen Tab öffnen .
+
+Haltepunkte#
+Warum haben wir Werte wie 600px und 1200px gewählt? Das sind sinnvolle Werte, um bestimmte Gerätetypen anzusprechen, und sie werden Breakpoints genannt . Sie können Folgendes als Richtlinie verwenden:
+
+Medienabfrage	Gerät
+keine Medienabfrage (Standard)	extra-small, xs, mobile
+(Mindestbreite: 600px)	kleines, sm, großes Handy
+(Mindestbreite: 900px)	mittelgroß, MD, Tablette
+(Mindestbreite: 1200px)	groß, lg, Desktop
+(Mindestbreite: 1536px)	extra-groß, XL, großer Desktop
+Detailliertere Informationen zu den einzelnen Anbietern finden Sie hier .
+
+Weitere Medienanfragen#
+Media Queries können nicht nur die Viewport-Größe prüfen, sondern auch andere Kriterien.
+
+Orientierung#
+@media (orientation: portrait) {
+  /* CSS rules that are only applied when the screen is in portrait orientation */
+}
+
+@media (orientation: landscape) {
+  /* CSS rules that are only applied when the screen is in landscape orientation */
+}
+Farbschema#
+prefers-color-schemeMit der Medienfunktion können Sie gezielt bestimmte Farbschemata auswählen .
+
+@media (prefers-color-scheme: dark) {
+  /* CSS rules that are only applied when the user prefers a dark color scheme */
+}
+
+@media (prefers-color-scheme: light) {
+  /* CSS rules that are only applied when the user prefers a light color scheme */
+}
+💡 Sie können Ihr bevorzugtes Farbschema in den Einstellungen Ihres Betriebssystems ändern. Unter macOS finden Sie diese Option unter Systemeinstellungen > Allgemein > Erscheinungsbild.
+
+Eingeschränkte Bewegung#
+prefers-reduced-motionMit der Medienfunktion können Sie gezielt Nutzer ansprechen, die empfindlich auf Animationen und Bewegungen reagieren (und ihr System entsprechend einrichten) .
+
+@media (prefers-reduced-motion: reduce) {
+  /* CSS rules that are only applied when the user prefers reduced motion */
+}
+💡 Sie können Ihre bevorzugte Einstellung für reduzierte Bewegung in den Systemeinstellungen Ihres Betriebssystems ändern. Unter macOS finden Sie diese unter Systemeinstellungen > Bedienungshilfen > Anzeige > Bewegung reduzieren.
+
+Weitere Medienfunktionen#
+Es gibt auch Medienfunktionen für weitere (Barrierefreiheits-)Funktionen inverted-colors. Die Liste aller Medienfunktionen wird ständig erweitert. Die vollständige Liste finden Sie auf mdn.
+
+Kombination von Medienfunktionen#
+Sie können mehrere Medienfunktionen mit kombinieren and.
+
+@media (min-width: 600px) and (orientation: landscape) {
+  /* CSS rules that are only applied when the screen is at least 600px wide and in landscape orientation */
+}
+Testen mehrerer Medienfunktionen#
+Sie können eine durch Kommas getrennte Liste verwenden, um Stile anzuwenden, wenn das Gerät des Benutzers einem der verschiedenen Medientypen entspricht.,
+
+@media (min-width: 600px), (orientation: portrait) {
+  /* CSS rules that are only applied when the screen is either at least 680px high or in portrait orientation */
+}
+Simulieren von Medienfunktionen#
+Sie können Medienfunktionen in den Browser-Entwicklertools simulieren. Beispielsweise können Sie die Bildschirmgröße in den Entwicklertools ändern, indem Sie auf das Gerätesymbol in der oberen linken Ecke der Entwicklertools klicken.
+
+Reaktionsfähige Einheiten#
+Neben Media Queries ist die korrekte Verwendung von CSS-Einheiten unerlässlich, um flexible und adaptive Designs für verschiedene Bildschirmgrößen und Geräte zu erstellen. Hier einige Beispiele für die Verwendung dieser Einheiten:
+
+Prozent ( %)#
+
+Die Prozentangabe ( %) bezieht sich auf die zugehörige Eigenschaft des übergeordneten oder aktuellen Elements – jede Eigenschaft hat ihre eigenen Regeln, worauf sie sich bezieht:
+
+width: 1%wird relativ zur Breite des übergeordneten Elements festgelegt
+
+padding-top: 10%bedeutet 10 % der Körpergröße der Eltern
+
+font-size: 50%bedeutet halb so groß wie die Schriftgröße des übergeordneten Elements
+
+transform: translateX(50%)bedeutet, das Element entlang der x-Achse um 50 % seiner aktuellen Breite zu verschieben.
+
+Wenn man die Breite widtheines Containers auf die Hälfte 50%der Breite seines Elternelements setzt, nimmt er die Hälfte der Breite des Elternelements ein.
+
+Viewport-Breite ( vw) :#
+
+Wenn Sie die Breite eines Containers auf 1000 einstellen, 50vwnimmt er 50 % der Viewport-Breite ein.
+
+Ansichtsfensterhöhe ( vh) :#
+
+Wenn die Breite eines Elements auf 50 % festgelegt wird, 50vhnimmt es 50 % der Höhe des Viewports ein.
+
+Schriftgröße ( em) :#
+
+Wenn Sie die Breite widthund Höhe heightauf 5em einstellen , wird das Feld fünfmal so breit und hoch wie die aktuelle Schriftgröße.
+
+Root em ( rem) :#
+
+Wenn Sie die Breite widthund Höhe heightauf 5rem setzen , wird das Feld fünfmal so breit und hoch wie die Schriftgröße des Stammverzeichnisses .
+
+Berechnungen mitcalc() :#
+
+Durch die Kombination von Einheiten mit mathematischen Berechnungen, wie z. B. calc(100vh - 100px), kann die Größe präzise auf Basis der Viewport-Höhe abzüglich eines festen Wertes bestimmt werden.
+
+Beispielsweise calc(50% - 2rem)wird ein Wert berechnet, der 50 % der Größe des übergeordneten Elements minus dem Zweifachen der Schriftgröße des Wurzelelements beträgt.
+
+Einige Tipps zur Verwendung responsiver Einheiten in CSS#
+Verwenden Sie relative Einheiten für alle Elemente, die skaliert werden müssen, wie z. B. Schriftgrößen, Ränder und Innenabstände.
+Verwenden Sie absolute Einheiten für Elemente, die nicht skaliert werden sollen, wie z. B. die Breite und Höhe von Bildern.
+Verwenden Sie die Einheit rem für Schriftgrößen, da diese auf der gesamten Website einheitlich skaliert wird.
+Verwenden Sie die Einheiten vw und vh für Elemente, die relativ zum Viewport skaliert werden sollen.
+Durch die Verwendung dieser responsiven Einheiten können Sie Websites und Webanwendungen erstellen, die ihr Layout, ihre Größe und ihren Abstand dynamisch an die Eigenschaften des Geräts und des Anzeigebereichs anpassen.
+
+Ressourcen#

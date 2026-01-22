@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS Responsive</title>
+     
+    <!-- Theme CSS laden -->
+    <link
+      rel="stylesheet"
+      href="/web-curriculum/assets/css/style.css?v=67261d04a37b9cc2aeb2482d3d2e133abfa7faa5"
+    />
+    <style>
+      main {
+        padding: 1em;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      li {
+        margin-left: 1.2em;
+      }
+      pre {
+        margin-bottom: 1.5em;
+      }
+      code,
+      pre {
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        overflow-wrap: anywhere;
+        display: block;
+        position: relative;
+        padding: 1em 4em 1em 1em;
+      }
+      code[class*="language-plaintext"] {
+        display: inline-block;
+        padding: 3px;
+        background-color: #eeeeee;
+        border-radius: 6px;
+      }
+      button {
+        cursor: pointer;
+        font-size: 0.8em;
+        border-radius: 6px;
+        border: 1px solid black;
+        position: absolute;
+        top: 12px;
+        right: 12px;
+      }
+      h2 {
+        margin-top: 0.8em;
+        margin-bottom: 0.8em;
+      }
+      img {
+        width: 100%;
+      }
+      td {
+        border: 1px solid #ddddde;
+        padding: 2px;
+      }
+      table {
+        margin-bottom: 1em;
+      }
+      .download {
+        display: inline-block;
+        padding: 0.5em 1em;
+        background-color: #4f46e5;
+        color: white;
+        text-decoration: none;
+        border-radius: 4px;
+        transition: background-color 0.2s;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- Hauptinhalt -->
+      <h1 id="css-responsive">CSS Responsive</h1>
+
+<h2 id="learning-objectives">Learning Objectives</h2>
+
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />Understanding the concept of responsive design</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />Understanding why we work mobile first (in design and CSS)</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />Understanding responsive units</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />Understanding media queries</li>
+</ul>
+
+<hr />
+
+<h2 id="mobile-first-design">Mobile First Design</h2>
+
+<p>When authoring CSS, it’s a very helpful convention to first define all your mobile styles, and then
+add media queries to adjust the styles for larger screens. It’s easier to reason about, and it
+results in a simpler CSS structure. Your code will be more similar to the way other people write
+CSS.</p>
+
+<p>When designing, it makes sense to begin designing mobile first, because most users are on mobile
+devices. This also helps you to focus on the most important information (you have less space), and
+to structure it in a way that makes sense for mobile users.</p>
+
+<hr />
+
+<h2 id="responsive-units">Responsive Units</h2>
+
+<p>Responsive units are units that are relative to the size of the viewport, the current font size, or
+the size of their parent element.</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">vh</code> (viewport height): 1vh is 1% of the viewport height</li>
+  <li><code class="language-plaintext highlighter-rouge">vw</code> (viewport width): 1vw is 1% of the viewport width</li>
+  <li><code class="language-plaintext highlighter-rouge">em</code>: 1em is the font size of the current element</li>
+  <li><code class="language-plaintext highlighter-rouge">rem</code>: 1rem is the font size of the root element</li>
+  <li><code class="language-plaintext highlighter-rouge">%</code>: is relative to the related property of the parent or current element - every property has
+it’s own rules what it is relative to:
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">width: 1%</code> is set relative to the parents element width</li>
+      <li><code class="language-plaintext highlighter-rouge">padding-top: 10%</code> means 10% of the parents height</li>
+      <li><code class="language-plaintext highlighter-rouge">font-size: 50%</code> means half as big as the parent font-size</li>
+      <li><code class="language-plaintext highlighter-rouge">transform: translateX(50%)</code> means translate on the x axis by 50% of the current elements width</li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">calc()</code>: allows you to combine multiple units and do math
+    <ul>
+      <li>e.g. <code class="language-plaintext highlighter-rouge">calc(100vh - 100px)</code></li>
+      <li>or <code class="language-plaintext highlighter-rouge">calc(50% - 10rem)</code></li>
+    </ul>
+  </li>
+</ul>
+
+<hr />
+
+<h2 id="media-queries">Media Queries</h2>
+
+<p>Media queries allow you to write CSS for specific media types, screen sizes, orientations and more.</p>
+
+<p>They follow the following syntax:</p>
+
+<div class="language-css highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">@media</span> <span class="p">(</span><span class="n">media</span> <span class="n">feature</span><span class="p">)</span> <span class="p">{</span>
+  <span class="c">/* CSS rules */</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="media-types">Media Types</h3>
+
+<p>You can target a specific media type with the <code class="language-plaintext highlighter-rouge">screen</code> and <code class="language-plaintext highlighter-rouge">print</code> media types.</p>
+
+<div class="language-css highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">@media</span> <span class="n">screen</span> <span class="p">{</span>
+  <span class="c">/* CSS rules that are only applied on screens */</span>
+<span class="p">}</span>
+
+<span class="k">@media</span> <span class="n">print</span> <span class="p">{</span>
+  <span class="c">/* CSS rules that are only applied when printing */</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="screen-size">Screen Size</h3>
+
+<p>You can target specific screen sizes with the <code class="language-plaintext highlighter-rouge">min-width</code> and <code class="language-plaintext highlighter-rouge">max-width</code> media features.</p>
+
+<div class="language-css highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">@media</span> <span class="p">(</span><span class="n">min-width</span><span class="p">:</span> <span class="m">600px</span><span class="p">)</span> <span class="p">{</span>
+  <span class="c">/* CSS rules that are only applied when the screen is at least 600px wide */</span>
+<span class="p">}</span>
+
+<span class="k">@media</span> <span class="p">(</span><span class="n">max-width</span><span class="p">:</span> <span class="m">600px</span><span class="p">)</span> <span class="p">{</span>
+  <span class="c">/* CSS rules that are only applied when the screen is at most 600px wide */</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<blockquote>
+  <p>💡 Avoid <code class="language-plaintext highlighter-rouge">max-width</code> media queries, because they are harder to reason about. It’s easier to think
+about the smallest screen size first, and then add media queries for larger screens.</p>
+</blockquote>
+
+<h3 id="orientation">Orientation</h3>
+
+<p>You can target specific orientations with the <code class="language-plaintext highlighter-rouge">orientation</code> media feature.</p>
+
+<div class="language-css highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">@media</span> <span class="p">(</span><span class="n">orientation</span><span class="p">:</span> <span class="nb">portrait</span><span class="p">)</span> <span class="p">{</span>
+  <span class="c">/* CSS rules that are only applied when the screen is in portrait orientation */</span>
+<span class="p">}</span>
+
+<span class="k">@media</span> <span class="p">(</span><span class="n">orientation</span><span class="p">:</span> <span class="nb">landscape</span><span class="p">)</span> <span class="p">{</span>
+  <span class="c">/* CSS rules that are only applied when the screen is in landscape orientation */</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<blockquote>
+  <p>💡 You can also target a specific aspect ratio with the
+<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/aspect-ratio"><code class="language-plaintext highlighter-rouge">aspect-ratio</code> media feature</a>.</p>
+</blockquote>
+
+<h3 id="pointer">Pointer</h3>
+
+<p>You can target specific pointer types with the <code class="language-plaintext highlighter-rouge">any-pointer</code> media feature.</p>
+
+<div class="language-css highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">@media</span> <span class="p">(</span><span class="n">any-pointer</span><span class="p">:</span> <span class="nb">none</span><span class="p">)</span> <span class="p">{</span>
+  <span class="c">/*
+		CSS rules that are only applied when the device has no pointer
+		(neither touch nor cursor)
+	*/</span>
+<span class="p">}</span>
+
+<span class="k">@media</span> <span class="p">(</span><span class="n">any-pointer</span><span class="p">:</span> <span class="n">coarse</span><span class="p">)</span> <span class="p">{</span>
+  <span class="c">/*
+		CSS rules that are only applied when the device has a coarse pointer
+		(mostly touch)
+	*/</span>
+<span class="p">}</span>
+
+<span class="k">@media</span> <span class="p">(</span><span class="n">any-pointer</span><span class="p">:</span> <span class="n">fine</span><span class="p">)</span> <span class="p">{</span>
+  <span class="c">/*
+		CSS rules that are only applied when the device has a fine pointer
+		(cursor)
+	*/</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="device-pixel-ratio-pixel-density">Device Pixel Ratio (Pixel Density)</h3>
+
+<p>You can target specific device pixel ratios with the <code class="language-plaintext highlighter-rouge">device-pixel-ratio</code> media feature.</p>
+
+<div class="language-css highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">@media</span> <span class="p">(</span><span class="n">device-pixel-ratio</span><span class="p">:</span> <span class="m">1</span><span class="p">)</span> <span class="p">{</span>
+  <span class="c">/*
+		CSS rules that are only applied when the device has a pixel ratio of 1
+		(mostly older screens)
+	*/</span>
+<span class="p">}</span>
+
+<span class="k">@media</span> <span class="p">(</span><span class="n">device-pixel-ratio</span><span class="p">:</span> <span class="m">2</span><span class="p">)</span> <span class="p">{</span>
+  <span class="c">/*
+		CSS rules that are only applied when the device has a pixel ratio of 2
+		(newer screens like the retina screen on your MacBook)
+	*/</span>
+<span class="p">}</span>
+
+<span class="k">@media</span> <span class="p">(</span><span class="n">device-pixel-ratio</span><span class="p">:</span> <span class="m">3</span><span class="p">)</span> <span class="p">{</span>
+  <span class="c">/*
+		CSS rules that are only applied when the device has a pixel ratio of 3
+		(some high resolution tablets and phones)
+	*/</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="color-scheme">Color Scheme</h3>
+
+<p>You can target specific color schemes with the <code class="language-plaintext highlighter-rouge">prefers-color-scheme</code> media feature.</p>
+
+<div class="language-css highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">@media</span> <span class="p">(</span><span class="n">prefers-color-scheme</span><span class="p">:</span> <span class="n">dark</span><span class="p">)</span> <span class="p">{</span>
+  <span class="c">/* CSS rules that are only applied when the user prefers a dark color scheme */</span>
+<span class="p">}</span>
+
+<span class="k">@media</span> <span class="p">(</span><span class="n">prefers-color-scheme</span><span class="p">:</span> <span class="n">light</span><span class="p">)</span> <span class="p">{</span>
+  <span class="c">/* CSS rules that are only applied when the user prefers a light color scheme */</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<blockquote>
+  <p>💡 You can change your preferred color scheme in your operating system settings. On macOS, you can
+do this in System Preferences &gt; General &gt; Appearance.</p>
+</blockquote>
+
+<h3 id="reduced-motion">Reduced Motion</h3>
+
+<p>You can target users who are sensitive to animations and movement (and set up their system
+accordingly) with the <code class="language-plaintext highlighter-rouge">prefers-reduced-motion</code> media feature.</p>
+
+<div class="language-css highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">@media</span> <span class="p">(</span><span class="n">prefers-reduced-motion</span><span class="p">:</span> <span class="n">reduce</span><span class="p">)</span> <span class="p">{</span>
+  <span class="c">/* CSS rules that are only applied when the user prefers reduced motion */</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<blockquote>
+  <p>💡 You can change your preferred reduced motion setting in your operating system settings. On
+macOS, you can do this in System Preferences &gt; Accessibility &gt; Display &gt; Reduce motion.</p>
+</blockquote>
+
+<h3 id="high-contrast">High Contrast</h3>
+
+<p>You can target users who prefer a higher contrast with the <code class="language-plaintext highlighter-rouge">prefers-contrast</code> media feature.</p>
+
+<div class="language-css highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">@media</span> <span class="p">(</span><span class="n">prefers-contrast</span><span class="p">:</span> <span class="n">more</span><span class="p">)</span> <span class="p">{</span>
+  <span class="c">/* CSS rules that are only applied when the user prefers a higher contrast */</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<blockquote>
+  <p>💡 You can change your preferred contrast setting in your operating system settings. On macOS, you
+can do this in System Preferences &gt; Accessibility &gt; Display &gt; Increase contrast.</p>
+</blockquote>
+
+<h3 id="other-media-features">Other Media Features</h3>
+
+<p>There are also media features for other (accessibility) features, like
+<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/inverted-colors"><code class="language-plaintext highlighter-rouge">inverted-colors</code></a>. The
+list of all media features is always growing. Check out
+<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media#media_features">the full list</a> on mdn.</p>
+
+<h3 id="combining-media-features">Combining Media Features</h3>
+
+<p>You can combine multiple media features with <code class="language-plaintext highlighter-rouge">and</code>.</p>
+
+<div class="language-css highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">@media</span> <span class="p">(</span><span class="n">min-width</span><span class="p">:</span> <span class="m">600px</span><span class="p">)</span> <span class="n">and</span> <span class="p">(</span><span class="n">orientation</span><span class="p">:</span> <span class="nb">landscape</span><span class="p">)</span> <span class="p">{</span>
+  <span class="c">/* CSS rules that are only applied when the screen is at least 600px wide and in landscape orientation */</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="testing-for-multiple-media-features">Testing for multiple Media Features</h3>
+
+<p>You can use a comma-separated list to apply styles when the user’s device matches any one of various
+media types using <code class="language-plaintext highlighter-rouge">,</code></p>
+
+<div class="language-css highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">@media</span> <span class="p">(</span><span class="n">min-width</span><span class="p">:</span> <span class="m">600px</span><span class="p">),</span> <span class="p">(</span><span class="n">orientation</span><span class="p">:</span> <span class="nb">portrait</span><span class="p">)</span> <span class="p">{</span>
+  <span class="c">/* CSS rules that are only applied when the screen is either at least 680px high or in portrait orientation */</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="simulating-media-features">Simulating Media Features</h3>
+
+<p>You can simulate media features in the browser devtools. For example, you can change your screen
+size in the devtools by clicking the device icon in the top left corner of the devtools.</p>
+
+<h3 id="common-breakpoints">Common Breakpoints</h3>
+
+<p>When using <code class="language-plaintext highlighter-rouge">min-width</code> media queries it can be helpful to use common breakpoints.</p>
+
+<ul>
+  <li>no media query (default): extra-small, xs, mobile</li>
+  <li><code class="language-plaintext highlighter-rouge">(min-width: 600px)</code>: small, sm, large mobile</li>
+  <li><code class="language-plaintext highlighter-rouge">(min-width: 900px)</code>: medium, md, tablet</li>
+  <li><code class="language-plaintext highlighter-rouge">(min-width: 1200px)</code>: large, lg, desktop</li>
+  <li><code class="language-plaintext highlighter-rouge">(min-width: 1536px)</code>: extra-large, xl, large desktop</li>
+</ul>
+
+<blockquote>
+  <p>💡 These breakpoints are based on the
+<a href="https://mui.com/material-ui/customization/breakpoints/">MUI breakpoints</a>. Other frameworks and
+projects might define a completely different set of breakpoints. Mostly they are defined to be
+between the most common screen sizes. Another example for common breakpoints are
+<a href="https://tailwindcss.com/docs/breakpoints">the ones from Tailwind CSS</a>.</p>
+</blockquote>
+
+<p>🪄 <strong>Pro Tip</strong>: You can use media queries to redefine the values of CSS custom properties. This way
+you can use the property as a value that dynamically changes based on the media query.</p>
+
+<div class="language-css highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nd">:root</span> <span class="p">{</span>
+  <span class="py">--font-size</span><span class="p">:</span> <span class="m">12px</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">@media</span> <span class="p">(</span><span class="n">min-width</span><span class="p">:</span> <span class="m">600px</span><span class="p">)</span> <span class="p">{</span>
+  <span class="nd">:root</span> <span class="p">{</span>
+    <span class="py">--font-size</span><span class="p">:</span> <span class="m">16px</span><span class="p">;</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">@media</span> <span class="p">(</span><span class="n">min-width</span><span class="p">:</span> <span class="m">1200px</span><span class="p">)</span> <span class="p">{</span>
+  <span class="nd">:root</span> <span class="p">{</span>
+    <span class="py">--font-size</span><span class="p">:</span> <span class="m">20px</span><span class="p">;</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nt">body</span> <span class="p">{</span>
+  <span class="nl">font-size</span><span class="p">:</span> <span class="n">var</span><span class="p">(</span><span class="n">--font-size</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="showing-different-images-based-on-media-queries">Showing different images based on media queries</h2>
+
+<p>You can use media queries to show different images based on the screen size.</p>
+
+<p>The html <code class="language-plaintext highlighter-rouge">picture</code> element allows you to define multiple <code class="language-plaintext highlighter-rouge">source</code> elements for an image. The browser
+will choose the <em>first</em> source that matches the given media query. If no <code class="language-plaintext highlighter-rouge">source</code> element matches,
+the browser will use the <code class="language-plaintext highlighter-rouge">img</code> element as a fallback.</p>
+
+<p>The <code class="language-plaintext highlighter-rouge">img</code> element is required, so that there is always a fallback.</p>
+
+<div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;picture&gt;</span>
+  <span class="nt">&lt;source</span>
+    <span class="na">media=</span><span class="s">"(min-width: 1200px)"</span>
+    <span class="na">srcset=</span><span class="s">"https://source.unsplash.com/random/1400x1050"</span>
+  <span class="nt">/&gt;</span>
+  <span class="nt">&lt;source</span>
+    <span class="na">media=</span><span class="s">"(min-width: 900px)"</span>
+    <span class="na">srcset=</span><span class="s">"https://source.unsplash.com/random/800x600"</span>
+  <span class="nt">/&gt;</span>
+  <span class="nt">&lt;img</span> <span class="na">src=</span><span class="s">"https://source.unsplash.com/random/400x300"</span> <span class="na">alt=</span><span class="s">""</span> <span class="nt">/&gt;</span>
+<span class="nt">&lt;/picture&gt;</span>
+</code></pre></div></div>
+
+<blockquote>
+  <p>💡 Note that the <code class="language-plaintext highlighter-rouge">source</code> element doesn’t have a <code class="language-plaintext highlighter-rouge">src</code> attribute but uses the <code class="language-plaintext highlighter-rouge">srcset</code> attribute
+instead. This can be used to help with performance but is not relevant for this session.</p>
+</blockquote>
+
+<hr />
+
+<h2 id="resources">Resources</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries/Using_media_queries">Using Media Queries</a></li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Responsive_Design">Responsive Design on mdn</a></li>
+  <li><a href="https://web.dev/responsive-web-design-basics/">Responsive Web Design Basics on web.dev</a></li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/Values_and_units">Values and Units on mdn</a></li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Media_queries">Beginner’s Guide to Media Queries on mdn</a></li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media">@media on mdn</a></li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/picture">The Picture element on mdn</a></li>
+  <li><a href="https://search.google.com/test/mobile-friendly">Is your web page mobile-friendly? on Google</a></li>
+</ul>
+
+    </main>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll("a[href^='http']").forEach(function (link) {
+          // Nur externe Links, nicht gleiche Domain
+          if (!link.href.includes(window.location.hostname)) {
+            link.setAttribute("target", "_blank");
+            link.setAttribute("rel", "noopener noreferrer");
+          }
+        });
+
+        document
+          .querySelectorAll("div[class*='language-bash']")
+          .forEach((div) => {
+            const code = div.querySelector("code");
+            const btn = document.createElement("button");
+            btn.textContent = "copy";
+            btn.addEventListener("click", (event) => {
+              navigator.clipboard.writeText(code.firstChild.data);
+              event.target.textContent = "copied!";
+              setTimeout(() => {
+                event.target.textContent = "copy";
+              }, 2000);
+            });
+            code.append(btn);
+          });
+      });
+    </script>
+  </body>
+</html>
+

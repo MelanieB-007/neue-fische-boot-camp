@@ -1,0 +1,26 @@
+:root {
+    --primary: blue;
+    /* Standardfarbe: gilt für alle Bildschirmgrößen */
+}
+
+body {
+    background-color: var(--primary);
+    /* Hintergrund nutzt die Variable */
+}
+
+@media screen and (min-width: 1024px) {
+    :root {
+        --primary: lime;
+        /* Ab 1024px wird --primary auf Grün gesetzt */
+        /* ⚠️ Wird aber später wieder überschrieben, wenn darunter ein weiterer min-width-Breakpoint steht,
+           der ebenfalls gültig ist. */
+    }
+}
+
+@media screen and (min-width: 600px) {
+    :root {
+        --primary: red;
+        /* Ab 600px gilt Rot – und weil dieser Block später steht,
+				überschreibt er auch ab 1024px das Grün darüber. */
+    }
+}
